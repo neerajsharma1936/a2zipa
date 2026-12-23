@@ -173,12 +173,13 @@ export async function insertRegistrationToSupabase(
       };
     }
 
-    const { data, error } = await supabase.from(table).insert([payload]).select('id').single();
+    const newId = crypto.randomUUID();
+    const { error } = await supabase.from(table).insert([{ id: newId, ...payload }]);
     if (error) {
       console.error(`Supabase insert into ${table} failed:`, error);
       return { error };
     }
-    return { error: null, dbId: data?.id ? String(data.id) : undefined };
+   return { error: null, dbId: newId };
   } catch (err) {
     console.error('Supabase insert exception:', err);
     return { error: err };
