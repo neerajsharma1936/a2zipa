@@ -74,7 +74,7 @@ export const mockUsersByRole: Record<string, User> = {
   },
   super_admin: {
     id: 'usr_super_1',
-    name: 'Anil Sengupta',
+    name: 'Deepak Kumar',
     email: 'anils9172@gmail.com',
     role: 'super_admin',
     avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80',
@@ -991,7 +991,7 @@ export const initialAuditLogs: AuditLog[] = [
   },
   {
     id: 'log_2',
-    adminName: 'Anil Sengupta (Super Admin)',
+    adminName: 'Deepak Kumar (Super Admin)',
     adminEmail: 'anils9172@gmail.com',
     action: 'Published Internship',
     module: 'Internships',
@@ -1011,7 +1011,7 @@ export const initialAuditLogs: AuditLog[] = [
   },
   {
     id: 'log_4',
-    adminName: 'Anil Sengupta (Super Admin)',
+    adminName: 'Deepak Kumar (Super Admin)',
     adminEmail: 'anils9172@gmail.com',
     action: 'Updated Role Permissions',
     module: 'Security & RBAC',
@@ -1024,7 +1024,7 @@ export const initialAuditLogs: AuditLog[] = [
 export const initialAdminUsers: AdminUser[] = [
   {
     id: 'adm_1',
-    name: 'Anil Sengupta',
+    name: 'Deepak Kumar',
     email: 'anils9172@gmail.com',
     role: 'super_admin',
     permissions: ['ALL_PERMISSIONS', 'USER_MANAGEMENT', 'FINANCE', 'DATABASE_ACCESS', 'AUDIT_LOGS'],
