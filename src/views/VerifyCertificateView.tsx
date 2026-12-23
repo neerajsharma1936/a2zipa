@@ -76,13 +76,8 @@ export const VerifyCertificateView: React.FC = () => {
 
       if (isSupabaseConfigured) {
         try {
-          const { data: intRow } = await supabase
-            .from('internships')
-            .select('*')
-            .ilike('certificate_id', trimmedCertNo)
-            .eq('certificate_approved', true)
-            .maybeSingle();
-
+         const { data: cert } = await supabase.rpc('verify_certificate', { cert_no: trimmedCertNo });
+const intRow = cert?.source === 'internship' ? { ...cert, id: cert.certificate_id } : null;
           if (intRow) {
             found = {
               id: String(intRow.id),
@@ -102,12 +97,7 @@ export const VerifyCertificateView: React.FC = () => {
               verificationUrl: `/verify-certificate/${intRow.certificate_id}`,
             };
           } else {
-            const { data: admRow } = await supabase
-              .from('admissions')
-              .select('*')
-              .ilike('certificate_id', trimmedCertNo)
-              .eq('certificate_approved', true)
-              .maybeSingle();
+          const admRow = cert?.source === 'admission' ? { ...cert, id: cert.certificate_id } : null;
 
             if (admRow) {
               found = {
