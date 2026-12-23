@@ -234,14 +234,14 @@ export const InternshipRequestsManagement: React.FC = () => {
                 month: 'short',
                 year: 'numeric',
               }),
-            req.endDate || undefined
+            req.endDate || undefined,req.registrationNumber
           ),
           collegeName: req.college || undefined,
           regNo: req.regNo || undefined,
           duration: req.duration || undefined,
         };
     setCertEditMode(editMode);
-    setActiveCertificate(cert);
+    setActiveCertificate({ ...cert, certificateId: req.registrationNumber });
   };
 
   const getTelUrl = (phone?: string) => {

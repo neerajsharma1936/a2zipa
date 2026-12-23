@@ -148,7 +148,8 @@ interface AppContextType {
     courseTitle: string,
     studentName?: string,
     startDate?: string,
-    endDate?: string
+    endDate?: string,
+    certificateId?: string
   ) => Certificate;
   updateCertificate: (id: string, updated: Partial<Certificate>) => void;
   deleteCertificate: (id: string) => void;
@@ -1159,15 +1160,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     showToast('Feedback submitted to student successfully', 'success');
   };
 
-  const generateCertificate = (
+ const generateCertificate = (
     courseTitle: string,
     studentName?: string,
     startDate?: string,
-    endDate?: string
+    endDate?: string,
+    certificateId?: string
   ): Certificate => {
     const certNum = Math.floor(10000 + Math.random() * 90000);
     const certLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
-    const newId = `CERT-2026-${certNum}-${certLetter}`;
+    const newId = certificateId || `CERT-2026-${certNum}-${certLetter}`;
     
     const issueDt = new Date();
     const defaultStart = startDate || '11 Jan 2025';
