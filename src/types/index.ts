@@ -312,6 +312,7 @@ export interface ConvertedStudent {
 export interface StudentRegistration {
   id: string;
   registrationNumber: string; // e.g. "REG-2025-84920"
+  regNo?:string
   placement?: string;
   name: string;
   fathersName?: string;

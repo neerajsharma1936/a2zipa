@@ -108,11 +108,27 @@ export async function fetchAllRegistrationsFromSupabase(): Promise<StudentRegist
       });
       return null;
     }
-
+    const placements = await Promise.all(
+  (plcRes.data || []).map(async (row: any) => {
+    const reg = mapPlacementRow(row);
+    if (row.resume_url) {
+      const { data } = await supabase.storage
+        .from('documents')
+        .createSignedUrl(row.resume_url, 3600);
+      if (data) {
+        reg.certificateSummer1 = {
+          name: row.resume_url.split('/').pop(),
+          dataUrl: data.signedUrl,
+        } as any;
+      }
+    }
+    return reg;
+  })
+);
     const combined: StudentRegistration[] = [
       ...(admRes.data || []).map(mapAdmissionRow),
       ...(intRes.data || []).map(mapInternshipRow),
-      ...(plcRes.data || []).map(mapPlacementRow),
+      ...placements,
     ];
 
     combined.sort(
@@ -282,13 +298,12 @@ export async function uploadDocumentToSupabaseStorage(
     const path = `${folder}/${Date.now()}_${safeName}`;
     const { data, error } = await supabase.storage
       .from('documents')
-      .upload(path, blob, { upsert: true });
+      .upload(path, blob, { upsert: false });
     if (error || !data) {
       console.error('Supabase storage upload failed:', error);
       return fileName;
     }
-    const { data: pub } = supabase.storage.from('documents').getPublicUrl(data.path);
-    return pub?.publicUrl || data.path;
+   return data.path;
   } catch (err) {
     console.error('Supabase storage upload exception:', err);
     return fileName;
